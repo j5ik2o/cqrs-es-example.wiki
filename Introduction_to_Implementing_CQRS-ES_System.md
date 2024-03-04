@@ -21,6 +21,12 @@ CRUDシステムより、複雑なCQRS/Event Sourcingを理解する
 
 - システム構成図の確認
 
+## コンポーネント
+
+- Write API Server
+- Read API Server
+- Read Model Updater
+
 # コードベースの概要
 
 - レイヤー
