@@ -39,7 +39,7 @@ CRUDシステムより、複雑なCQRS/Event Sourcingを理解する
 
 ### Read Model Updater
 
-- Write API Serverが生成したドメインイベントをDynamoDBからコンシュームし、Read Modelを生成するコンポーネント
+- Write API Serverが生成したドメインイベントをDynamoDBからコンシュームし、Read ModelをMySQL上に生成するコンポーネント
 - MessagePostedイベントが発生すると、Read DB上のMessageｓテーブルにMessageリードモデルを構築します。
 - 本番ではAWS Lambdaを想定しているが、ローカルではスタブ上から関数呼び出しする実装
 
