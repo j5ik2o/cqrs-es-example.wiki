@@ -39,7 +39,7 @@ CRUDシステムより、複雑なCQRS/Event Sourcingを理解する
 
 ### Read API Server
 
-- 読み込み命令を受け付けるAPIサーバ　。MySQL上にあるリードモデルを読み込んでレスポンスを返すことが目的
+- 読み込み命令を受け付けるAPIサーバ。MySQL上にあるリードモデルを読み込んでレスポンスを返すことが目的
     - Get GroupChat, Get Messageなど
 - GraphQLサーバとしてQueryを実装
 
