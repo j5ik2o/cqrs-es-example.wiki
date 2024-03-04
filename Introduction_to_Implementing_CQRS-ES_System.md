@@ -23,9 +23,25 @@ CRUDシステムより、複雑なCQRS/Event Sourcingを理解する
 
 ## コンポーネント
 
-- Write API Server
-- Read API Server
-- Read Model Updater
+### Write API Server
+
+- 書き込み命令を受け付けるサーバ
+- Create GroupChat, Post Messageなど
+- GraphQLサーバとしてMutationを実装
+- DynamoDBに対して読み書きを行う
+
+### Read API Server
+
+- 読み込み命令を受け付けるサーバ
+- Get GroupChat, Get Messageなど
+- GraphQLサーバとしてQueryを実装
+- MySQLを想定してリードモデルの読み込みを行う
+
+### Read Model Updater
+
+ｰ Write API Serverが生成したドメインイベントをコンシュームし、Read Modelを生成するコンポーネント
+- MessagePostedイベントが発生すると、Read DB上のMessageｓテーブルにMessageリードモデルを構築します。
+- 本番ではAWS Lambdaを想定しているが、ローカルではスタブ上から関数呼び出しする実装
 
 # コードベースの概要
 
