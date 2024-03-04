@@ -3,17 +3,17 @@
 2024/3/24 Object-Oriented Conference 2024
 
 
-# プログラム概要
+## プログラム概要
 
 - 以下の見出しを作る
 
-# ハンズオンの目的
+## ハンズオンの目的
 
 CRUDシステムより、複雑なCQRS/Event Sourcingを理解する
 
-## FYI: CQRS/ESのPros/Cons
+### FYI: CQRS/ESのPros/Cons
 
-### Pros
+#### Pros
 
 - コマンド・クエリそれぞれの特性に分けた最適化が可能
     - クエリ:コマンド=8:2のトラフィック量
@@ -26,29 +26,29 @@ CRUDシステムより、複雑なCQRS/Event Sourcingを理解する
     - ジャーナルさえあれば、そこからどんなデータでも再構築可能(理論上)
     - マイクロサービス間の非同期な連携に利用できる
 
-### Cons
+#### Cons
 
 - 単純なCRUDシステムより複雑になる
 
-# 環境準備
+## 環境準備
 
-## リポジトリURLの確認
+### リポジトリURLの確認
 
 - [Rust Version](https://github.com/j5ik2o/cqrs-es-example-rs)
 - [Go Version](https://github.com/j5ik2o/cqrs-es-example-go)
 - [TypeScript Version](https://github.com/j5ik2o/cqrs-es-example-js)
 
-## とりあえず、IDEで開く
+### とりあえず、IDEで開く
 
-## 動作確認する
+### 動作確認する
 
-# システム構成
+## システム構成
 
 - システム構成図の確認
 
-## コンポーネント
+### コンポーネント
 
-### Write API Server
+#### Write API Server
 
 - 書き込み命令を受け付けるAPIサーバ。ドメインオブジェクト(集約)を使ってドメインロジックを実行することが目的
     - Create GroupChat, Post Messageなど
@@ -56,26 +56,26 @@ CRUDシステムより、複雑なCQRS/Event Sourcingを理解する
 - ドメインオブジェクトはコマンドを受理すると、ドメインロジックを実行し、状態遷移します。その際にドメインイベントも生成します
 - そのドメインイベントはDynamoDBに追加書き込みされます。ドメインイベントとは別に集約のスナップショットも定期的にDynamoDBに保存されます
 
-### Read Model Updater
+#### Read Model Updater
 
 - Write API Serverが生成したドメインイベントをDynamoDBから読み出し、リードモデルをMySQL上に生成するコンポーネント
 - MessagePostedイベントが発生すると、Read DB上のMessageｓテーブルにMessageリードモデルを構築します。
 - 本番ではAWS Lambdaを想定しているが、ローカルではスタブ上から関数呼び出しする実装
 
-### Read API Server
+#### Read API Server
 
 - 読み込み命令を受け付けるAPIサーバ。MySQL上にあるリードモデルを読み込んでレスポンスを返すことが目的
     - Get GroupChat, Get Messageなど
 - GraphQLサーバとしてQueryを実装
 
-# コードベースの概要
+## コードベースの概要
 
 - レイヤー構造はクリーンアーキテクチャっぽいものです。
 - 実行環境はDockerのみ
 
-## レイヤー構造
+### レイヤー構造
 
-### レイヤーの概要
+#### レイヤーの概要
 
 - コマンド側
     - ドメイン層(command/domain)
@@ -90,15 +90,15 @@ CRUDシステムより、複雑なCQRS/Event Sourcingを理解する
 - 中間
     - Read Model Updaterのリードモデル更新用関数(rmu)
     
-### ドメイン層
-### ユースケース層
-### インターフェイスアダプタ層
-### ブートスラップ
+#### ドメイン層
+#### ユースケース層
+#### インターフェイスアダプタ層
+#### ブートスラップ
 
 
-## 実行環境
+### 実行環境
 
-### Docker
+#### Docker
 
 - Dockerfile
 - Docker Compose構成
