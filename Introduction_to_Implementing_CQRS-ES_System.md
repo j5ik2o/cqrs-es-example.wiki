@@ -25,23 +25,23 @@ CRUDシステムより、複雑なCQRS/Event Sourcingを理解する
 
 ### Write API Server
 
-- 書き込み命令を受け付けるサーバ
-- Create GroupChat, Post Messageなど
+- 書き込み命令を受け付けるAPIサーバ。ドメインオブジェクト(集約)を使ってドメインロジックを実行することが目的
+    - Create GroupChat, Post Messageなど
 - GraphQLサーバとしてMutationを実装
-- DynamoDBに対して読み書きを行う
-
-### Read API Server
-
-- 読み込み命令を受け付けるサーバ
-- Get GroupChat, Get Messageなど
-- GraphQLサーバとしてQueryを実装
-- MySQLを想定してリードモデルの読み込みを行う
+- ドメインオブジェクトはコマンドを受理すると、ドメインロジックを実行し、状態遷移します。その際にドメインイベントも生成します
+- そのドメインイベントはDynamoDBに追加書き込みされます。ドメインイベントとは別に集約のスナップショットも定期的にDynamoDBに保存されます
 
 ### Read Model Updater
 
-- Write API Serverが生成したドメインイベントをDynamoDBからコンシュームし、Read ModelをMySQL上に生成するコンポーネント
+- Write API Serverが生成したドメインイベントをDynamoDBから読み出し、リードモデルをMySQL上に生成するコンポーネント
 - MessagePostedイベントが発生すると、Read DB上のMessageｓテーブルにMessageリードモデルを構築します。
 - 本番ではAWS Lambdaを想定しているが、ローカルではスタブ上から関数呼び出しする実装
+
+### Read API Server
+
+- 読み込み命令を受け付けるAPIサーバ　。MySQL上にあるリードモデルを読み込んでレスポンスを返すことが目的
+    - Get GroupChat, Get Messageなど
+- GraphQLサーバとしてQueryを実装
 
 # コードベースの概要
 
