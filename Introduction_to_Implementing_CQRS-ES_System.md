@@ -45,12 +45,24 @@ CRUDシステムより、複雑なCQRS/Event Sourcingを理解する
 
 # コードベースの概要
 
-- レイヤー
-- 実行環境
+- レイヤー構造はクリーンアーキテクチャっぽいものです。
+- 実行環境はDockerのみ
 
 ## レイヤー構造
 
-### レイヤーの概要    
+### レイヤーの概要
+
+- コマンド側
+    - ドメイン層(command/domain)
+    - コマンドプロセッサ(command/processor)
+    - インターフェイスアダプタ
+        - 契約（command/interface-adaptor-if)
+        - 実装(command/interface-adaptor-impl)
+- クエリ側
+    - インターフェイスアダプタ(query/interface-adaptor)
+- 中間
+    - Read Model Updaterのリードモデル更新用関数(rmu)
+    
 ### ドメイン層
 ### ユースケース層
 ### インターフェイスアダプタ層
