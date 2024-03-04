@@ -32,9 +32,15 @@ CRUDシステムより、複雑なCQRS/Event Sourcingを理解する
 
 # 環境準備
 
-- リポジトリURLの確認
-- とりあえず、IDEで開く
-- 動作確認する
+## リポジトリURLの確認
+
+- [Rust Version](https://github.com/j5ik2o/cqrs-es-example-rs)
+- [Go Version](https://github.com/j5ik2o/cqrs-es-example-go)
+- [TypeScript Version](https://github.com/j5ik2o/cqrs-es-example-js)
+
+## とりあえず、IDEで開く
+
+## 動作確認する
 
 # システム構成
 
