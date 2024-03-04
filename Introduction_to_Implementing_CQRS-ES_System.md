@@ -81,8 +81,10 @@ CRUDシステムより、複雑なCQRS/Event Sourcingを理解する
     - ドメイン層(command/domain)
     - コマンドプロセッサ(command/processor)
     - インターフェイスアダプタ
-        - 契約（command/interface-adaptor-if)
+        - 契約(command/interface-adaptor-if)
+            - 契約となる仕様部分(インターフェイスのシグニチャやモデルの型など)
         - 実装(command/interface-adaptor-impl)
+            - 契約に対する実装部分
 - クエリ側
     - インターフェイスアダプタ(query/interface-adaptor)
 - 中間
