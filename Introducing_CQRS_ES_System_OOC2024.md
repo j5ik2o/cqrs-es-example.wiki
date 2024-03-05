@@ -38,7 +38,7 @@ CQRS/Event Sourcingシステムを実現するには、以下のようなアク�
 - [Akka/Scala](https://akka.io)
 - [Proto.Actor/Go](https://proto.actor/)
 
-そこで、ｊ5ik2o/event-store-adapterではアクターモデルではなく既存のオブジェクトモデルを使って、特別なクラスターシステムも不要とし、CQRS/Event Sourcingの知識を比較的容易に獲得できるように設計されています。
+そこで、j5ik2o/event-store-adapterではアクターモデルではなく既存のオブジェクトモデルを使って、特別なクラスターシステムも不要とし、CQRS/Event Sourcingの知識を比較的容易に獲得できるように設計されています。
 
 ただし、アクターシステムを使う方法と比べて以下のデメリットがあります。
 
