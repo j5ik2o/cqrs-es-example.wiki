@@ -70,7 +70,9 @@ CQRS/Event Sourcingシステムを実現するには、以下のようなアク�
 
 ### コンポーネント
 
-#### Write API Server
+#### アプリケーション
+
+##### Write API Server
 
 - 書き込み命令を受け付けるAPIサーバ。ドメインオブジェクト(集約)を使ってドメインロジックを実行することが目的
     - Create GroupChat, Post Messageなど
@@ -78,17 +80,28 @@ CQRS/Event Sourcingシステムを実現するには、以下のようなアク�
 - ドメインオブジェクトはコマンドを受理すると、ドメインロジックを実行し、状態遷移します。その際にドメインイベントも生成します
 - そのドメインイベントはDynamoDBに追加書き込みされます。ドメインイベントとは別に集約のスナップショットも定期的にDynamoDBに保存されます
 
-#### Read Model Updater
+##### Read Model Updater
 
 - Write API Serverが生成したドメインイベントをDynamoDBから読み出し、リードモデルをMySQL上に生成するコンポーネント
 - MessagePostedイベントが発生すると、Read DB上のMessageｓテーブルにMessageリードモデルを構築します。
 - 本番ではAWS Lambdaを想定しているが、ローカルではスタブ上から関数呼び出しする実装
 
-#### Read API Server
+##### Read API Server
 
 - 読み込み命令を受け付けるAPIサーバ。MySQL上にあるリードモデルを読み込んでレスポンスを返すことが目的
     - Get GroupChat, Get Messageなど
 - GraphQLサーバとしてQueryを実装
+
+#### 実行環境
+
+- アプリケーションの配布形式はDockerイメージ
+- AWS環境では、Write API Server, Read API ServerはEKSを想定。Read Model UpdaterはAWS Lambdaを想定。Rust版以外は未対応
+- ローカル環境では、Docker Composeを利用。(Read Model Updaterはローカル用のスタブからLambda用の関数をコールバックしてエミュレーションする)
+
+#### データベース
+
+- コマンド側のデータベースはDynamoDBを想定。ローカルではLocal Stackを利用する
+- クエリ側のデータベースはAurora Serverlessを想定。ローカルではMySQLを利用する
 
 ## コードベースの概要
 
