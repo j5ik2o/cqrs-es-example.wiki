@@ -95,7 +95,7 @@ CQRS/Event Sourcingシステムを実現するには、以下のようなアク�
 #### 実行環境
 
 - アプリケーションの配布形式はDockerイメージ
-- AWS環境では、Write API Server, Read API ServerはEKSを想定。Read Model UpdaterはAWS Lambdaを想定。Rust版以外は未対応
+- AWS環境では、Write API Server, Read API ServerはEKS(Fargate)を想定。Read Model UpdaterはAWS Lambdaを想定。Rust版以外は未対応
 - ローカル環境では、Docker Composeを利用。(Read Model Updaterはローカル用のスタブからLambda用の関数をコールバックしてエミュレーションする)
 
 #### データベース
