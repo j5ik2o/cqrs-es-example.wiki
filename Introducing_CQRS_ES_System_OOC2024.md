@@ -29,7 +29,7 @@ CRUDシステムより、複雑なCQRS/Event Sourcingを理解する
 
 - 単純なCRUDシステムより複雑になる
 
-## FYI: [ｊ5ik2o/event-store-adapter](https://github.com/j5ik2o/event-store-adapter) の特徴
+## FYI: [j5ik2o/event-store-adapter](https://github.com/j5ik2o/event-store-adapter) の特徴
 
 CQRS/Event Sourcingシステムを実現するには、以下のようなアクターシステムを使った方法論がよく使われます。現状としては、アクターモデルを理解した上で、それぞれのアクターのシャーディングや永続化について学ぶ必要があり、CQRS/Event Sourcingの知識を獲得するまで道のりが遠いという課題があります。(具体的には、アクターのクラスターシステム、クラスターシャーディング、アクターが生成するイベントの永続化とリプレイの仕組みを理解しなければなりません。同時に運用負荷も相当に高くなります)
 
