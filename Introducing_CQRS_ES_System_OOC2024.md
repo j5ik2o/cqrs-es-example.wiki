@@ -55,7 +55,14 @@ CQRS/Event Sourcingシステムを実現するには、以下のようなアク�
 
 ### とりあえず、IDEで開く
 
+- JetBrains系の人は
+    - Goは、GoLand
+    - Rustは、IntelliJ+Rustプラグイン or Rust Rover
+    - TypeScriptは、WebStorm
+
 ### 動作確認する
+
+ターミナルからDocker Composeを起動して動作確認してください。手順はそれぞれのGitリポジトリに記載があります。
 
 ## システム構成
 
