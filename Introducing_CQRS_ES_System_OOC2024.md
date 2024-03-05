@@ -2,6 +2,7 @@
 
 2024/3/24 Object-Oriented Conference 2024
 
+このドキュメントは書きかけです。
 
 ## プログラム概要
 
