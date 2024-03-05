@@ -66,7 +66,7 @@ CQRS/Event Sourcingシステムを実現するには、以下のようなアク�
 
 ## システム構成
 
-- システム構成図の確認
+![system-layout.png](https://github.com/j5ik2o/cqrs-es-example-rs/blob/main/docs/images/system-layout.png)
 
 ### コンポーネント
 
