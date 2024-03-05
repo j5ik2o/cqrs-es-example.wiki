@@ -94,16 +94,22 @@ CQRS/Event Sourcingシステムを実現するには、以下のようなアク�
 
 - コマンド側
     - ドメイン層(command/domain)
+        - 依存先: infrastructure
     - コマンドプロセッサ(command/processor)
+        - 依存先: command/domain, command/interface-adaptor-if, infrastructure
     - インターフェイスアダプタ
         - 契約(command/interface-adaptor-if)
             - 契約となる仕様部分(インターフェイスのシグニチャやモデルの型など)
+            - 依存先: command/domain
         - 実装(command/interface-adaptor-impl)
             - 契約に対する実装部分
+            - 依存先: command/domain, command/interface-adaptor-if, command/processor, infrastructure
 - クエリ側
     - インターフェイスアダプタ(query/interface-adaptor)
+        - 依存先: infrastructure
 - 中間
     - Read Model Updaterのリードモデル更新用関数(rmu)
+        - 依存先: command/domain, infrastructure
     
 #### ドメイン層
 #### ユースケース層
