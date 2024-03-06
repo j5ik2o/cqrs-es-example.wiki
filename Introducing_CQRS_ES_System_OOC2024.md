@@ -208,6 +208,10 @@ func (r *mutationRootResolver) EditMessage(ctx context.Context, input commandgra
 // snip
 ```
 
+GroupChat集約にEditMessageメソッドを追加しますが、その前にGroupChatEventにMessageEditedというイベントを追加してください。MessagePostedと同じ構造になります。
+イベントが追加できたら、EditMessageメソッドを実装します。メソッドの実装が終わったら、ApplyEventをMessageEditedからコマンドを実行できるように修正してください。
+
+
 続いてRMUを更新します.TODO
 
 ##### Rust
@@ -237,6 +241,9 @@ impl MutationRoot {
 // snip
 }
 ```
+
+GroupChat集約にEditMessageメソッドを追加しますが、その前にGroupChatEventにMessageEditedというイベントを追加してください。MessagePostedと同じ構造になります。
+イベントが追加できたら、EditMessageメソッドを実装します。メソッドの実装が終わったら、ApplyEventをMessageEditedからコマンドを実行できるように修正してください。
 
 続いてRMUを更新します.TODO
 
