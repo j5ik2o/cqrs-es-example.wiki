@@ -128,7 +128,7 @@ CQRS/Event Sourcingシステムを実現するには、以下のようなアク�
         - 契約(command/interface-adaptor-if)
             - 契約となる仕様部分(インターフェイスのシグニチャやモデルの型など)
             - 契約と実装を分けるのは内殻に位置するコマンドプロセッサにアウトプットポートを提供するため。この構造でなければ循環参照になる
-            - 依存先: command/domain
+            - 依存先のレイヤー: command/domain
         - 実装(command/interface-adaptor-impl)
             - 契約に対する実装部分
             - 依存先のレイヤー: command/domain, command/interface-adaptor-if, command/processor, infrastructure
@@ -141,12 +141,12 @@ CQRS/Event Sourcingシステムを実現するには、以下のようなアク�
     
 #### ドメイン層
 
-- ビジネスロジックを提供するGroupChat集約と、それに関連するドメインオブジェクトが内包されたレイヤーです
-- GroupChat集約はメンバー間でメッセージをやりとりするためのドメインオブジェクトです
+- ビジネスロジックを提供する`GroupChat`集約と、それに関連するドメインオブジェクトが内包されたレイヤーです
+- `GroupChat`集約はメンバー間でメッセージをやりとりするためのドメインオブジェクトです
 
 #### ユースケース層
 
-- GroupChat集約とGroupChatリポジトリ(I/F)を結びつけたGroupChatプロセッサによって、アプリケーションに必要なユースケースを提供します。
+- `GroupChat`集約と`GroupChatリポジトリ(`I/F)を結びつけた`GroupChatプロセッサ`によって、アプリケーションに必要なユースケースを提供します。
 - ビジネスロジックそのものではなく、機能の実現のために必要な一連のフロー制御を行います。
 
 #### インターフェイスアダプタ層
