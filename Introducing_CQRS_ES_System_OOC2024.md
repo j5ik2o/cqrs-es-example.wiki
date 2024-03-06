@@ -174,7 +174,7 @@ CQRS/Event Sourcingシステムを実現するには、以下のようなアク�
 
 ### 課題1: メッセージ編集機能の追加実装
 
-#### Go
+#### Goの場合
 
 Goの`gqlgen`はSDL駆動なのでまず　SDLを編集します。
 
@@ -214,9 +214,9 @@ GroupChat集約にEditMessageメソッドを追加しますが、その前にGro
 
 続いてRMUを更新します.TODO
 
-##### Rust
+#### Rustの場合
 
-Rustのasync-graphqlはコード駆動なのでまずコードを編集します。
+Rustの`async-graphql`はSDLがないので、コードを直接編集します。
 
 ```rust
 // modules/command/interface-adaptor-impl/src/graphql/inputs.rs
@@ -242,8 +242,66 @@ impl MutationRoot {
 }
 ```
 
-GroupChat集約にEditMessageメソッドを追加しますが、その前にGroupChatEventにMessageEditedというイベントを追加してください。MessagePostedと同じ構造になります。
-イベントが追加できたら、EditMessageメソッドを実装します。メソッドの実装が終わったら、ApplyEventをMessageEditedからコマンドを実行できるように修正してください。
+GroupChat集約に`edit_message`メソッドを追加しますが、その前にGroupChatEventにMessageEditedというイベントを追加してください。MessagePostedと同じ構造になります。
+
+```rust
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(tag = "type")]
+pub enum GroupChatEvent {
+  /// グループチャットが作成された
+  GroupChatCreated(GroupChatEventCreatedBody),
+  /// グループチャットが削除された
+  GroupChatDeleted(GroupChatEventDeletedBody),
+  /// グループチャットがリネームされた
+  GroupChatRenamed(GroupChatEventRenamedBody),
+  /// グループチャットにメンバーが追加された
+  GroupChatMemberAdded(GroupChatEventMemberAddedBody),
+  /// グループチャットのメンバーが削除された
+  GroupChatMemberRemoved(GroupChatEventMemberRemovedBody),
+  /// グループチャットにメッセージが投稿された
+  GroupChatMessagePosted(GroupChatEventMessagePostedBody),
+  /// グループチャットにメッセージが編集された
+  GroupChatMessageEdited(GroupChatEventMessageEditedBody), // 追加する
+  /// グループチャットのメッセージが削除された
+  GroupChatMessageDeleted(GroupChatEventMessageDeletedBody),
+}
+```
+
+Body部分の方も実装します。
+
+```rust
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct GroupChatEventMessageEditedBody {
+  pub(crate) id: GroupChatEventId,
+  pub aggregate_id: GroupChatId,
+  pub(crate) seq_nr: usize,
+  pub message: Message,
+  pub(crate) executor_id: UserAccountId,
+  pub occurred_at: DateTime<Utc>,
+}
+```
+
+GroupChat集約にedit_messageメソッドを追加します。
+
+```rust
+// modules/command/domain/src/group_chat.rs
+pub fn edit_message(&mut self, message: Message, executor_id: UserAccountId) -> Result<GroupChatEvent> {
+  // 実装する
+  // ほぼpost_messageを参考に実装する。`self.messages.edit`を使ってください
+}
+```
+
+apply_eventメソッドにて、
+
+```rust
+GroupChat {
+// snip
+ fn apply_event(&mut self, event: &GroupChatEvent) {
+// snip
+}
+```
+
+ApplyEventをMessageEditedからコマンドを実行できるように修正してください。
 
 続いてRMUを更新します.TODO
 
