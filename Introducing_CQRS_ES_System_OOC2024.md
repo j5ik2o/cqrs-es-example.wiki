@@ -172,9 +172,73 @@ CQRS/Event Sourcingシステムを実現するには、以下のようなアク�
 
 ## 課題
 
-### 課題1
+### 課題1: メッセージ編集機能の追加実装
 
-### 課題2
+#### Go
+
+Goの`gqlgen`はSDL駆動なのでまず　SDLを編集します。
+
+コマンド側のMutationに、`editMessage`を追加する。
+
+```graphql
+input EditMessageInput {
+  groupChatId: String!
+  content: String!
+  executorId: String!
+}
+// snip
+type MutationRoot {
+// snip
+  postMessage(input: PostMessageInput!): MessageResult!
+  editMessage(input: EditMessageInput!): MessageResult!
+  deleteMessage(input: DeleteMessageInput!): GroupChatResult!
+}
+```
+
+
+以下を実行し `pkg/command/interfaceAdaptor/graphql/schema.resolvers.go` を更新してください。
+
+```shell
+$ make c-gql-gen
+```
+
+```go
+// snip
+func (r *mutationRootResolver) EditMessage(ctx context.Context, input commandgraphql.EditMessageInput) (*commandgraphql.MessageResult, error) {
+// snip
+```
+
+続いてRMUを更新します.TODO
+
+##### Rust
+
+Rustのasync-graphqlはコード駆動なのでまずコードを編集します。
+
+```rust
+// modules/command/interface-adaptor-impl/src/graphql/inputs.rs
+#[derive(Debug, Clone, InputObject)]
+pub struct EditMessageInput {
+  pub group_chat_id: String,
+  pub content: String,
+  pub executor_id: String,
+}
+```
+
+以下のｐedit_messageメソッドを実装してください。
+
+```rust
+// modules/command/interface-adaptor-impl/src/graphql/resolvers.rs
+#[Object]
+impl MutationRoot {
+// snip
+  async fn edit_message<'ctx>(&self, ctx: &Context<'ctx>, input: EditMessageInput) -> FieldResult<MessageOut> {
+// 実装する
+  }
+// snip
+}
+```
+
+続いてRMUを更新します.TODO
 
 
 
