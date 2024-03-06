@@ -115,27 +115,29 @@ CQRS/Event Sourcingシステムを実現するには、以下のようなアク�
 #### レイヤーの概要
 
 - インフラストラクチャ層
-    - 今回の実装ではほぼ空です。
+    - 今回の実装ではほぼ空です
     - オニオンアーキテクチャでは、この層がORMやリポジトリの配置場所となりますが、クリーンアーキテクチャではそれらはインターフェイスアダプタのGateway責務となる
     - ここではどのレイヤーからも利用可能でかつ、言語やランタイムを拡張するような責務が配置されます。ロギングやリソース解放ツールなど
+    - 依存先のレイヤー: なし
 - コマンド側
     - ドメイン層(command/domain)
-        - 依存先: infrastructure
+        - 依存先のレイヤー: infrastructure
     - コマンドプロセッサ(command/processor)
-        - 依存先: command/domain, command/interface-adaptor-if, infrastructure
+        - 依存先のレイヤー: command/domain, command/interface-adaptor-if, infrastructure
     - インターフェイスアダプタ
         - 契約(command/interface-adaptor-if)
             - 契約となる仕様部分(インターフェイスのシグニチャやモデルの型など)
+            - 契約と実装を分けるのは内殻に位置するコマンドプロセッサにアウトプットポートを提供するため。この構造でなければ循環参照になる
             - 依存先: command/domain
         - 実装(command/interface-adaptor-impl)
             - 契約に対する実装部分
-            - 依存先: command/domain, command/interface-adaptor-if, command/processor, infrastructure
+            - 依存先のレイヤー: command/domain, command/interface-adaptor-if, command/processor, infrastructure
 - クエリ側
     - インターフェイスアダプタ(query/interface-adaptor)
-        - 依存先: infrastructure
+        - 依存先のレイヤー: infrastructure
 - 中間
     - Read Model Updaterのリードモデル更新用関数(rmu)
-        - 依存先: command/domain, infrastructure
+        - 依存先のレイヤー: command/domain, infrastructure
     
 #### ドメイン層
 
