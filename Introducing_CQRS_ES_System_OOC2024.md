@@ -181,7 +181,7 @@ CQRS/Event Soucingを全体像を把握するためのコードベースなの�
 
 #### Goの場合
 
-- [x] コマンド用SDLを編集する  
+- [x] インターフェイスアダプタ層:コマンド用SDLを編集する  
 gqlgenはSDL駆動なのでまずSDLを編集します。[コマンド側のSDLファイル](https://github.com/j5ik2o/cqrs-es-example-go/blob/main/pkg/command/interfaceAdaptor/graphql/schema.graphqls)に、`EditMessageInput`と`editMessage`メソッドを追加する。
 ```graphql
 input EditMessageInput {
@@ -207,10 +207,13 @@ $ make c-gql-gen
 func (r *mutationRootResolver) EditMessage(ctx context.Context, input commandgraphql.EditMessageInput) (*commandgraphql.MessageResult, error) {
 // snip
 ```
-- [ ] [mutationRootResolver#EditMessage](https://github.com/j5ik2o/cqrs-es-example-go/blob/main/pkg/command/interfaceAdaptor/graphql/schema.resolvers.go#L211)を実装する
-- [x] GroupChatEventに[GroupChatMessageEdited](https://github.com/j5ik2o/cqrs-es-example-go/blob/main/pkg/command/domain/events/group_chat_message_edited.go)イベントを追加する
-- [ ] [GroupChat#EditMessage](https://github.com/j5ik2o/cqrs-es-example-go/blob/main/pkg/command/domain/group_chat.go#L344)メソッドを実装する
-- [x] GroupChat集約のApplyEventメソッドが[GroupChatMessageEditedを処理できるようにする](https://github.com/j5ik2o/cqrs-es-example-go/blob/main/pkg/command/domain/group_chat.go#L51-L53)
+- [ ] インターフェイスアダプタ層:[mutationRootResolver#EditMessage](https://github.com/j5ik2o/cqrs-es-example-go/blob/main/pkg/command/interfaceAdaptor/graphql/schema.resolvers.go#L211)を実装する
+- [x] ドメイン層:GroupChatEventに[GroupChatMessageEdited](https://github.com/j5ik2o/cqrs-es-example-go/blob/main/pkg/command/domain/events/group_chat_message_edited.go)イベントを追加する
+- [ ] ドメイン層:[GroupChat#EditMessage](https://github.com/j5ik2o/cqrs-es-example-go/blob/main/pkg/command/domain/group_chat.go#L344)メソッドを実装する
+- [x] ドメイン層:GroupChat集約のApplyEventメソッドが[GroupChatMessageEditedを処理できるようにする](https://github.com/j5ik2o/cqrs-es-example-go/blob/main/pkg/command/domain/group_chat.go#L51-L53)
+- [x] RMU：[GroupChatDao#UpdateMessage](https://github.com/j5ik2o/cqrs-es-example-go/blob/main/pkg/rmu/group_chat_dao.go#L17)を追加する
+- [x] RMU:[GroupChatDaoImpl#UpdatgeMessage](https://github.com/j5ik2o/cqrs-es-example-go/blob/main/pkg/rmu/group_chat_dao_impl.go#L132)を実装する
+- [x] RMU:[ReadModelUpdater#UpdateReadModel](https://github.com/j5ik2o/cqrs-es-example-go/blob/main/pkg/rmu/update_read_model.go#L81-L86)を実装する
 
 #### Rustの場合
 
