@@ -51,8 +51,8 @@ CQRS/Event Sourcingシステムを実現するには、以下のようなアク�
 
 ### リポジトリURLの確認
 
-- [Rust Version](https://github.com/j5ik2o/cqrs-es-example-rs)
 - [Go Version](https://github.com/j5ik2o/cqrs-es-example-go)
+- [Rust Version](https://github.com/j5ik2o/cqrs-es-example-rs)
 - [TypeScript Version](https://github.com/j5ik2o/cqrs-es-example-js)
 
 #### コードの前提
@@ -197,7 +197,7 @@ type MutationRoot {
   deleteMessage(input: DeleteMessageInput!): GroupChatResult!
 }
 ```
-- [x] [schema.resolvers.go](pkg/command/interfaceAdaptor/graphql/schema.resolvers.go)を更新する  
+- [x] [schema.resolvers.go](https://github.com/j5ik2o/cqrs-es-example-go/main/pkg/command/interfaceAdaptor/graphql/schema.resolvers.go)を更新する  
 以下のコマンドをプロジェクト直下で実行し `schema.resolvers.go` を更新してください。
 ```shell
 $ make c-gql-gen
