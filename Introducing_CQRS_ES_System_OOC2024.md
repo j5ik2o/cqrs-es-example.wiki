@@ -208,7 +208,7 @@ func (r *mutationRootResolver) EditMessage(ctx context.Context, input commandgra
 // snip
 ```
 - [ ] [mutationRootResolver#EditMessage](https://github.com/j5ik2o/cqrs-es-example-go/blob/bec816d1c4d3696c89e0899f9d9bb34634b46753/pkg/command/interfaceAdaptor/graphql/schema.resolvers.go#L211)を実装する
-- [x] GroupChatEventにMessageEditedイベントを追加する
+- [x] GroupChatEventに[GroupChatMessageEdited](https://github.com/j5ik2o/cqrs-es-example-go/blob/main/pkg/command/domain/events/group_chat_message_edited.go)イベントを追加する
 - [ ] GroupChat#EditMessageメソッドを実装する
 - [x] GroupChat集約のApplyEventでMessageEditedのケースを追加する
 
