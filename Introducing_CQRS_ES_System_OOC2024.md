@@ -218,8 +218,10 @@ go/blob/main/pkg/command/interfaceAdaptor/graphql/schema.resolvers.go#L211)を�
 
 #### Rustの場合
 
-Rustの`async-graphql`はSDLがないので、コードを直接編集します。
-
+- [ ] ドメイン層:GroupChatEventにGroupChatMessageEditedイベントを追加する
+- [ ] ドメイン層:GroupChat#edit_messageメソッドを実装する
+- [x] ドメイン層:GroupChat集約のapply_eventメソッドがGroupChatMessageEditedを処理できるようにする
+- [ ] インターフェイスアダプタ層:GraphQL用EditMessageInput型を追加する
 ```rust
 // modules/command/interface-adaptor-impl/src/graphql/inputs.rs
 #[derive(Debug, Clone, InputObject)]
@@ -229,9 +231,7 @@ pub struct EditMessageInput {
   pub executor_id: String,
 }
 ```
-
-以下のｐedit_messageメソッドを実装してください。
-
+- [ ] インターフェイスアダプタ層:GraphQL用リゾルバにedit_messageを追加・実装する
 ```rust
 // modules/command/interface-adaptor-impl/src/graphql/resolvers.rs
 #[Object]
@@ -243,69 +243,8 @@ impl MutationRoot {
 // snip
 }
 ```
-
-GroupChat集約に`edit_message`メソッドを追加しますが、その前にGroupChatEventにMessageEditedというイベントを追加してください。MessagePostedと同じ構造になります。
-
-```rust
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[serde(tag = "type")]
-pub enum GroupChatEvent {
-  /// グループチャットが作成された
-  GroupChatCreated(GroupChatEventCreatedBody),
-  /// グループチャットが削除された
-  GroupChatDeleted(GroupChatEventDeletedBody),
-  /// グループチャットがリネームされた
-  GroupChatRenamed(GroupChatEventRenamedBody),
-  /// グループチャットにメンバーが追加された
-  GroupChatMemberAdded(GroupChatEventMemberAddedBody),
-  /// グループチャットのメンバーが削除された
-  GroupChatMemberRemoved(GroupChatEventMemberRemovedBody),
-  /// グループチャットにメッセージが投稿された
-  GroupChatMessagePosted(GroupChatEventMessagePostedBody),
-  /// グループチャットにメッセージが編集された
-  GroupChatMessageEdited(GroupChatEventMessageEditedBody), // 追加する
-  /// グループチャットのメッセージが削除された
-  GroupChatMessageDeleted(GroupChatEventMessageDeletedBody),
-}
-```
-
-Body部分の方も実装します。
-
-```rust
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct GroupChatEventMessageEditedBody {
-  pub(crate) id: GroupChatEventId,
-  pub aggregate_id: GroupChatId,
-  pub(crate) seq_nr: usize,
-  pub message: Message,
-  pub(crate) executor_id: UserAccountId,
-  pub occurred_at: DateTime<Utc>,
-}
-```
-
-GroupChat集約にedit_messageメソッドを追加します。
-
-```rust
-// modules/command/domain/src/group_chat.rs
-pub fn edit_message(&mut self, message: Message, executor_id: UserAccountId) -> Result<GroupChatEvent> {
-  // 実装する
-  // ほぼpost_messageを参考に実装する。`self.messages.edit`を使ってください
-}
-```
-
-apply_eventメソッドにて、
-
-```rust
-GroupChat {
-// snip
- fn apply_event(&mut self, event: &GroupChatEvent) {
-// snip
-}
-```
-
-ApplyEventをMessageEditedからコマンドを実行できるように修正してください。
-
-続いてRMUを更新します.TODO
-
+- [x] RMU:GroupChatReadModelUpdateDao#update_messageを追加する
+- [x] RMU:GroupChatReadModelUpdateDaoImpl#update_messageを実装する
+- [x] RMU:update_read_model関数を修正する
 
 
