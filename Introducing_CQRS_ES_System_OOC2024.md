@@ -197,7 +197,7 @@ type MutationRoot {
   deleteMessage(input: DeleteMessageInput!): GroupChatResult!
 }
 ```
-- [x] [schema.resolvers.go](https://github.com/j5ik2o/cqrs-es-example-go/main/pkg/command/interfaceAdaptor/graphql/schema.resolvers.go)を更新する  
+- [x] [schema.resolvers.go](https://github.com/j5ik2o/cqrs-es-example-go/blob/main/pkg/command/interfaceAdaptor/graphql/schema.resolvers.go)を更新する  
 以下のコマンドをプロジェクト直下で実行し `schema.resolvers.go` を更新してください。
 ```shell
 $ make c-gql-gen
@@ -207,7 +207,7 @@ $ make c-gql-gen
 func (r *mutationRootResolver) EditMessage(ctx context.Context, input commandgraphql.EditMessageInput) (*commandgraphql.MessageResult, error) {
 // snip
 ```
-- [ ] mutationRootResolver#EditMessageを実装する
+- [ ] [mutationRootResolver#EditMessage](https://github.com/j5ik2o/cqrs-es-example-go/blob/bec816d1c4d3696c89e0899f9d9bb34634b46753/pkg/command/interfaceAdaptor/graphql/schema.resolvers.go#L211)を実装する
 - [x] GroupChatEventにMessageEditedイベントを追加する
 - [ ] GroupChat#EditMessageメソッドを実装する
 - [x] GroupChat集約のApplyEventでMessageEditedのケースを追加する
