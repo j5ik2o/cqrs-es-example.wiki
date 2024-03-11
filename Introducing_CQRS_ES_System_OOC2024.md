@@ -197,8 +197,8 @@ type MutationRoot {
   deleteMessage(input: DeleteMessageInput!): GroupChatResult!
 }
 ```
-- [x] schema.resolvers.goを更新する  
-以下のコマンドをプロジェクト直下で実行し `pkg/command/interfaceAdaptor/graphql/schema.resolvers.go` を更新してください。
+- [x] [schema.resolvers.go](pkg/command/interfaceAdaptor/graphql/schema.resolvers.go)を更新する  
+以下のコマンドをプロジェクト直下で実行し `schema.resolvers.go` を更新してください。
 ```shell
 $ make c-gql-gen
 ```
