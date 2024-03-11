@@ -182,7 +182,7 @@ CQRS/Event Soucingを全体像を把握するためのコードベースなの�
 #### Goの場合
 
 - [x] コマンド用SDLを編集する  
-gqlgenはSDL駆動なのでまずSDLを編集します。コマンド側のSDLファイル(`pkg/command/interfaceAdapter/graphql/schema.graphqls`)に、`EditMessageInput`と`editMessage`メソッドを追加する。
+gqlgenはSDL駆動なのでまずSDLを編集します。[コマンド側のSDLファイル](https://github.com/j5ik2o/cqrs-es-example-go/blob/main/pkg/command/interfaceAdaptor/graphql/schema.graphqls)に、`EditMessageInput`と`editMessage`メソッドを追加する。
 ```graphql
 input EditMessageInput {
   groupChatId: String!
@@ -207,10 +207,10 @@ $ make c-gql-gen
 func (r *mutationRootResolver) EditMessage(ctx context.Context, input commandgraphql.EditMessageInput) (*commandgraphql.MessageResult, error) {
 // snip
 ```
-- [ ] [mutationRootResolver#EditMessage](https://github.com/j5ik2o/cqrs-es-example-go/blob/bec816d1c4d3696c89e0899f9d9bb34634b46753/pkg/command/interfaceAdaptor/graphql/schema.resolvers.go#L211)を実装する
+- [ ] [mutationRootResolver#EditMessage](https://github.com/j5ik2o/cqrs-es-example-go/blob/main/pkg/command/interfaceAdaptor/graphql/schema.resolvers.go#L211)を実装する
 - [x] GroupChatEventに[GroupChatMessageEdited](https://github.com/j5ik2o/cqrs-es-example-go/blob/main/pkg/command/domain/events/group_chat_message_edited.go)イベントを追加する
-- [ ] GroupChat#EditMessageメソッドを実装する
-- [x] GroupChat集約のApplyEventでMessageEditedのケースを追加する
+- [ ] [GroupChat#EditMessage](https://github.com/j5ik2o/cqrs-es-example-go/blob/main/pkg/command/domain/group_chat.go#L344)メソッドを実装する
+- [x] GroupChat集約のApplyEventメソッドが[GroupChatMessageEditedを処理できるようにする](https://github.com/j5ik2o/cqrs-es-example-go/blob/main/pkg/command/domain/group_chat.go#L51-L53)
 
 #### Rustの場合
 
