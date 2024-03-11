@@ -55,6 +55,13 @@ CQRS/Event Sourcingシステムを実現するには、以下のようなアク�
 - [Go Version](https://github.com/j5ik2o/cqrs-es-example-go)
 - [TypeScript Version](https://github.com/j5ik2o/cqrs-es-example-js)
 
+#### コードの前提
+
+CQRS/Event Soucingを全体像を把握するためのコードベースなので、以下のような前提があります。
+
+- テストは網羅的に書かれていません
+- エラーハンドリングも割り切りで書かれている部分があります
+
 ### とりあえず、IDEで開く
 
 - JetBrains系の人は
@@ -161,8 +168,6 @@ CQRS/Event Sourcingシステムを実現するには、以下のようなアク�
 
 - アプリケーションの起動部分
 
-
-
 ### 実行環境
 
 #### Docker
@@ -202,9 +207,9 @@ $ make c-gql-gen
 func (r *mutationRootResolver) EditMessage(ctx context.Context, input commandgraphql.EditMessageInput) (*commandgraphql.MessageResult, error) {
 // snip
 ```
-- [ ] EditMessageを実装する
+- [ ] mutationRootResolver#EditMessageを実装する
 - [x] GroupChatEventにMessageEditedイベントを追加する
-- [ ] GroupChat集約にEditMessageメソッドを実装する
+- [ ] GroupChat#EditMessageメソッドを実装する
 - [x] GroupChat集約のApplyEventでMessageEditedのケースを追加する
 
 #### Rustの場合
