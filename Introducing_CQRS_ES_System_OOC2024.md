@@ -176,10 +176,8 @@ CQRS/Event Sourcingシステムを実現するには、以下のようなアク�
 
 #### Goの場合
 
-Goの`gqlgen`はSDL駆動なのでまず　SDLを編集します。
-
-コマンド側のMutationに、`editMessage`を追加する。
-
+- [x] コマンド用SDLを編集する  
+gqlgenはSDL駆動なのでまずSDLを編集します。コマンド側のSDLファイル(`pkg/command/interfaceAdapter/graphql/schema.graphqls`)に、`EditMessageInput`と`editMessage`メソッドを追加する。
 ```graphql
 input EditMessageInput {
   groupChatId: String!
@@ -194,25 +192,20 @@ type MutationRoot {
   deleteMessage(input: DeleteMessageInput!): GroupChatResult!
 }
 ```
-
-
-以下を実行し `pkg/command/interfaceAdaptor/graphql/schema.resolvers.go` を更新してください。
-
+- [x] schema.resolvers.goを更新する  
+以下のコマンドをプロジェクト直下で実行し `pkg/command/interfaceAdaptor/graphql/schema.resolvers.go` を更新してください。
 ```shell
 $ make c-gql-gen
 ```
-
 ```go
 // snip
 func (r *mutationRootResolver) EditMessage(ctx context.Context, input commandgraphql.EditMessageInput) (*commandgraphql.MessageResult, error) {
 // snip
 ```
-
-GroupChat集約にEditMessageメソッドを追加しますが、その前にGroupChatEventにMessageEditedというイベントを追加してください。MessagePostedと同じ構造になります。
-イベントが追加できたら、EditMessageメソッドを実装します。メソッドの実装が終わったら、ApplyEventをMessageEditedからコマンドを実行できるように修正してください。
-
-
-続いてRMUを更新します.TODO
+- [ ] EditMessageを実装する
+- [x] GroupChatEventにMessageEditedイベントを追加する
+- [ ] GroupChat集約にEditMessageメソッドを実装する
+- [x] GroupChat集約のApplyEventでMessageEditedのケースを追加する
 
 #### Rustの場合
 
