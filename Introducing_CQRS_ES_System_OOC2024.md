@@ -53,7 +53,7 @@ CQRS/Event Sourcingシステムを実現するには、以下のようなアク�
 
 - [Go Version](https://github.com/j5ik2o/cqrs-es-example-go)
 - [Rust Version](https://github.com/j5ik2o/cqrs-es-example-rs)
-- FYI:　[TypeScript Version](https://github.com/j5ik2o/cqrs-es-example-js) → 今回は対象外
+- FYI:[TypeScript Version](https://github.com/j5ik2o/cqrs-es-example-js) → 今回は対象外
 
 #### コードの前提
 
