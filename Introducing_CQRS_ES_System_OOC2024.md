@@ -254,7 +254,7 @@ impl MutationRoot {
 ```
 - [x] RMU:[GroupChatReadModelUpdateDao#update_message](https://github.com/j5ik2o/cqrs-es-example-rs/blob/main/modules/command/interface-adaptor-if/src/lib.rs#L66)を追加する
 - [x] RMU:[GroupChatReadModelUpdateDaoImpl#update_message](https://github.com/j5ik2o/cqrs-es-example-rs/blob/main/modules/command/interface-adaptor-impl/src/gateways/group_chat_read_model_dao_impl.rs#L189)を実装する
-- [x] RMU:update_read_model関数を修正する
+- [x] RMU:[update_read_model関数](https://github.com/j5ik2o/cqrs-es-example-rs/blob/main/applications/read-model-updater/src/lib.rs#L28)を修正する
 
 ### 課題2: GroupChat集約の最適化
 
