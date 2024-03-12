@@ -187,7 +187,7 @@ CQRS/Event Soucingを全体像を把握するためのコードベースなの�
 
 ## 課題
 
-### 課題1: メッセージ編集機能の追加実装
+### 課題1: メッセージ編集機能の追加
 
 #### Goの場合
 
@@ -256,4 +256,7 @@ impl MutationRoot {
 - [x] RMU:[GroupChatReadModelUpdateDaoImpl#update_message](https://github.com/j5ik2o/cqrs-es-example-rs/blob/main/modules/command/interface-adaptor-impl/src/gateways/group_chat_read_model_dao_impl.rs#L189)を実装する
 - [x] RMU:update_read_model関数を修正する
 
+### 課題2: GroupChat集約の最適化
 
+- GroupChat集約は投稿されたMessageの集合をMessagesとして保持しているが、投稿内容の文字列自体を保持しないようにすることで、集約の大きさを小さくする
+- ただし、イベントには投稿内容が含まれるようにこれまでの構造を維持すること
