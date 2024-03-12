@@ -49,10 +49,15 @@ CQRS/Event Sourcingシステムを実現するには、以下のようなアク�
 
 ## 環境準備
 
+### ツールのインストール
+
+- [Go](https://github.com/j5ik2o/cqrs-es-example-go/blob/main/docs/TOOLS_INSTALLATION.md)
+- [Rust](https://github.com/j5ik2o/cqrs-es-example-rs/blob/main/docs/TOOLS_INSTALLATION.md)
+
 ### リポジトリURLの確認
 
-- [Go Version](https://github.com/j5ik2o/cqrs-es-example-go)
-- [Rust Version](https://github.com/j5ik2o/cqrs-es-example-rs)
+- [Go](https://github.com/j5ik2o/cqrs-es-example-go)
+- [Rust](https://github.com/j5ik2o/cqrs-es-example-rs)
 - FYI:[TypeScript Version](https://github.com/j5ik2o/cqrs-es-example-js) → 今回は対象外
 
 #### コードの前提
