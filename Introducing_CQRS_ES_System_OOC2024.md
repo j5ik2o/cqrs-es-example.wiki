@@ -83,6 +83,9 @@ CQRS/Event Soucingを全体像を把握するためのコードベースなの�
 
 ターミナルからDocker Composeを起動して動作確認してください。手順はそれぞれのGitリポジトリに記載があります。
 
+- [Go](https://github.com/j5ik2o/cqrs-es-example-go/blob/main/docs/DEBUG_ON_DOCKER_COMPOSE.md)
+- [Rust](https://github.com/j5ik2o/cqrs-es-example-rs/blob/main/docs/DEBUG_ON_DOCKER_COMPOSE.md)
+
 ## システム構成
 
 ![system-layout.png](https://github.com/j5ik2o/cqrs-es-example-rs/blob/main/docs/images/system-layout.png)
