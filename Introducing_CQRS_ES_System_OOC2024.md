@@ -185,7 +185,7 @@ CQRS/Event Soucingを全体像を把握するためのコードベースなの�
 
 - [Rust:MutationRoot](https://github.com/j5ik2o/cqrs-es-example-rs/blob/main/modules/command/interface-adaptor-impl/src/graphql/resolvers.rs)
 - [Rust:QueryRoot](https://github.com/j5ik2o/cqrs-es-example-rs/blob/main/modules/query/interface-adaptor/src/resolvers.rs)
- -[Rust:GroupChatRepository](https://github.com/j5ik2o/cqrs-es-example-rs/blob/main/modules/command/interface-adaptor-impl/src/gateways/group_chat_repository.rs)
+- [Rust:GroupChatRepository](https://github.com/j5ik2o/cqrs-es-example-rs/blob/main/modules/command/interface-adaptor-impl/src/gateways/group_chat_repository.rs)
 
 #### インフラストラクチャ層
 
