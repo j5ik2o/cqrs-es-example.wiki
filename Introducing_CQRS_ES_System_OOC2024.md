@@ -164,14 +164,28 @@ CQRS/Event Soucingを全体像を把握するためのコードベースなの�
 - ビジネスロジックを提供する`GroupChat`集約と、それに関連するドメインオブジェクトが内包されたレイヤーです
 - `GroupChat`集約はメンバー間でメッセージをやりとりするためのドメインオブジェクトです
 
+- [Go:GroupChat](https://github.com/j5ik2o/cqrs-es-example-go/blob/main/pkg/command/domain/group_chat.go)
+- [Rust:GroupChat](https://github.com/j5ik2o/cqrs-es-example-rs/blob/main/modules/command/domain/src/group_chat.rs)
+
 #### ユースケース層
 
 - `GroupChat`集約と`GroupChatリポジトリ(`I/F)を結びつけた`GroupChatプロセッサ`によって、アプリケーションに必要なユースケースを提供します。
 - ビジネスロジックそのものではなく、機能の実現のために必要な一連のフロー制御を行います。
 
+- [Go:GroupChatCommandProcessor](https://github.com/j5ik2o/cqrs-es-example-go/blob/main/pkg/command/processor/group_chat_command_processor.go)
+- [Rust:GroupChatCommandProcessor](https://github.com/j5ik2o/cqrs-es-example-rs/blob/main/modules/command/processor/src/group_chat_command_processor.rs)
+
 #### インターフェイスアダプタ層
 
 - リポジトリやGraphQLリゾルバなど提供するレイヤーです
+
+- [Go:mutationRootResolver](https://github.com/j5ik2o/cqrs-es-example-go/blob/main/pkg/command/interfaceAdaptor/graphql/schema.resolvers.go)
+- [Go:queryRootResolver](https://github.com/j5ik2o/cqrs-es-example-go/blob/main/pkg/query/interfaceAdaptor/graphql/schema.resolvers.go)
+- [Go:GroupChatRepository](https://github.com/j5ik2o/cqrs-es-example-go/blob/main/pkg/command/interfaceAdaptor/repository/group_chat_repository.go)
+
+- [Rust:MutationRoot](https://github.com/j5ik2o/cqrs-es-example-rs/blob/main/modules/command/interface-adaptor-impl/src/graphql/resolvers.rs)
+- [Rust:QueryRoot](https://github.com/j5ik2o/cqrs-es-example-rs/blob/main/modules/query/interface-adaptor/src/resolvers.rs)
+ -[Rust:GroupChatRepository](https://github.com/j5ik2o/cqrs-es-example-rs/blob/main/modules/command/interface-adaptor-impl/src/gateways/group_chat_repository.rs)
 
 #### インフラストラクチャ層
 
