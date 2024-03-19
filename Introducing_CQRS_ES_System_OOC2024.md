@@ -204,6 +204,12 @@ CQRS/Event Soucingを全体像を把握するためのコードベースなの�
 
 ## 課題
 
+課題はsanboxブランチで作業する。
+
+```shell
+$ git switch sandbox
+```
+
 ### 課題1: メッセージ編集機能の追加
 
 #### Goの場合
