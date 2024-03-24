@@ -253,6 +253,7 @@ func (r *mutationRootResolver) EditMessage(ctx context.Context, input commandgra
 - [x] ドメイン層:GroupChatEventに[GroupChatMessageEdited](https://github.com/j5ik2o/cqrs-es-example-rs/blob/sandbox/modules/command/domain/src/group_chat/events.rs#L30)イベントを追加する
 - [ ] ドメイン層:[GroupChat#edit_message](https://github.com/j5ik2o/cqrs-es-example-rs/blob/sandbox/modules/command/domain/src/group_chat.rs#L398-L402)メソッドを実装する
 - [x] ドメイン層:GroupChat集約のapply_eventメソッドが[GroupChatMessageEditedを処理できる](https://github.com/j5ik2o/cqrs-es-example-rs/blob/sandbox/modules/command/domain/src/group_chat.rs#L159)ようにする
+- [ ] ユースケース層: GroupChatCommandProcessorの[edit_message](https://github.com/j5ik2o/cqrs-es-example-rs/blob/sandbox/modules/command/processor/src/group_chat_command_processor.rs#L239)を追加・実装する
 - [x] インターフェイスアダプタ層:[GraphQL用EditMessageInput](https://github.com/j5ik2o/cqrs-es-example-rs/blob/sandbox/modules/command/interface-adaptor-impl/src/graphql/inputs.rs#L45)型を追加する
 ```rust
 // modules/command/interface-adaptor-impl/src/graphql/inputs.rs
