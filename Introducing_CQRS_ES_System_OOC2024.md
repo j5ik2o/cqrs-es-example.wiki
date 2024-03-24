@@ -253,7 +253,7 @@ func (r *mutationRootResolver) EditMessage(ctx context.Context, input commandgra
     - [command/domain/group_chat_test.go](https://github.com/j5ik2o/cqrs-es-example-go/blob/sandbox/pkg/command/domain/group_chat_test.go#L111)
     - [command/processor/group_chat_command_processor_test.go](https://github.com/j5ik2o/cqrs-es-example-go/blob/sandbox/pkg/command/processor/group_chat_command_processor_test.go#L148)
     - [command/interfaceAdaptor/graphql/schema.resolvers_test.go](https://github.com/j5ik2o/cqrs-es-example-go/blob/sandbox/pkg/command/interfaceAdaptor/graphql/schema.resolvers_test.go#L232)
-
+- [ ] (tools/e2e-test/verify-group-chat.sh)[https://github.com/j5ik2o/cqrs-es-example-go/blob/sandbox/tools/e2e-test/verify-group-chat.sh#L230-L247]のメッセージ更新のコメントを外し、動作確認する
 
 #### Rustの場合
 
@@ -290,7 +290,7 @@ impl MutationRoot {
 - [ ] 各テストの`#[ignore]`を削除し`cargo test`でテストがパスすることを確認する
     - [ ] (command/domain/src/group_chat.rs)[https://github.com/j5ik2o/cqrs-es-example-rs/blob/sandbox/modules/command/domain/src/group_chat.rs#L601]
     - [ ] (command/interface-adaptor-impl/tests/command_processor.rs)[https://github.com/j5ik2o/cqrs-es-example-rs/blob/sandbox/modules/command/interface-adaptor-impl/tests/command_processor.rs#L170]
-- [ ] (tools/e2e-test/verify-group-chat.sh)[https://github.com/j5ik2o/cqrs-es-example-go/blob/sandbox/tools/e2e-test/verify-group-chat.sh#L230-L247]のメッセージ更新のコメントを外し、動作確認する
+
 
 ### 課題2: GroupChat集約の最適化
 
