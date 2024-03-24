@@ -243,6 +243,7 @@ func (r *mutationRootResolver) EditMessage(ctx context.Context, input commandgra
 - [x] ドメイン層:GroupChatEventに[GroupChatMessageEdited](https://github.com/j5ik2o/cqrs-es-example-go/blob/sandbox/pkg/command/domain/events/group_chat_message_edited.go)イベントを追加する
 - [ ] ドメイン層:[GroupChat#EditMessage](https://github.com/j5ik2o/cqrs-es-example-go/blob/sandbox/pkg/command/domain/group_chat.go#L344)メソッドを実装する
 - [x] ドメイン層:GroupChat集約のApplyEventメソッドが[GroupChatMessageEditedを処理できるようにする](https://github.com/j5ik2o/cqrs-es-example-go/blob/sandbox/pkg/command/domain/group_chat.go#L51-L53)
+- [ ] ユースケース層: GroupChatCommandProcessorの[EditMessage](https://github.com/j5ik2o/cqrs-es-example-go/blob/sandbox/pkg/command/processor/group_chat_command_processor.go#L199)を追加・実装する
 - [ ] インターフェイスアダプタ層:[mutationRootResolver#EditMessage](https://github.com/j5ik2o/cqrs-es-example-go/blob/sandbox/pkg/command/interfaceAdaptor/graphql/schema.resolvers.go#L211)を実装する
 - [x] RMU:[GroupChatDao#UpdateMessage](https://github.com/j5ik2o/cqrs-es-example-go/blob/sandbox/pkg/rmu/group_chat_dao.go#L17)を追加する
 - [x] RMU:[GroupChatDaoImpl#UpdatgeMessage](https://github.com/j5ik2o/cqrs-es-example-go/blob/sandbox/pkg/rmu/group_chat_dao_impl.go#L132)を実装する
