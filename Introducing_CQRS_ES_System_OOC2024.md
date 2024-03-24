@@ -250,10 +250,10 @@ func (r *mutationRootResolver) EditMessage(ctx context.Context, input commandgra
 
 #### Rustの場合
 
-- [x] ドメイン層:GroupChatEventに[GroupChatMessageEdited](https://github.com/j5ik2o/cqrs-es-example-rs/blob/main/modules/command/domain/src/group_chat/events.rs#L30)イベントを追加する
-- [ ] ドメイン層:[GroupChat#edit_message](https://github.com/j5ik2o/cqrs-es-example-rs/blob/main/modules/command/domain/src/group_chat.rs#L398-L402)メソッドを実装する
-- [x] ドメイン層:GroupChat集約のapply_eventメソッドが[GroupChatMessageEditedを処理できる](https://github.com/j5ik2o/cqrs-es-example-rs/blob/main/modules/command/domain/src/group_chat.rs#L159)ようにする
-- [x] インターフェイスアダプタ層:[GraphQL用EditMessageInput](https://github.com/j5ik2o/cqrs-es-example-rs/blob/main/modules/command/interface-adaptor-impl/src/graphql/inputs.rs#L45)型を追加する
+- [x] ドメイン層:GroupChatEventに[GroupChatMessageEdited](https://github.com/j5ik2o/cqrs-es-example-rs/blob/sandbox/modules/command/domain/src/group_chat/events.rs#L30)イベントを追加する
+- [ ] ドメイン層:[GroupChat#edit_message](https://github.com/j5ik2o/cqrs-es-example-rs/blob/sandbox/modules/command/domain/src/group_chat.rs#L398-L402)メソッドを実装する
+- [x] ドメイン層:GroupChat集約のapply_eventメソッドが[GroupChatMessageEditedを処理できる](https://github.com/j5ik2o/cqrs-es-example-rs/blob/sandbox/modules/command/domain/src/group_chat.rs#L159)ようにする
+- [x] インターフェイスアダプタ層:[GraphQL用EditMessageInput](https://github.com/j5ik2o/cqrs-es-example-rs/blob/sandbox/modules/command/interface-adaptor-impl/src/graphql/inputs.rs#L45)型を追加する
 ```rust
 // modules/command/interface-adaptor-impl/src/graphql/inputs.rs
 #[derive(Debug, Clone, InputObject)]
@@ -263,7 +263,7 @@ pub struct EditMessageInput {
   pub executor_id: String,
 }
 ```
-- [ ] インターフェイスアダプタ層:GraphQL用リゾルバに[edit_message](https://github.com/j5ik2o/cqrs-es-example-rs/blob/main/modules/command/interface-adaptor-impl/src/graphql/resolvers.rs#L122)メソッドを追加・実装する
+- [ ] インターフェイスアダプタ層:GraphQL用リゾルバに[edit_message](https://github.com/j5ik2o/cqrs-es-example-rs/blob/sandbox/modules/command/interface-adaptor-impl/src/graphql/resolvers.rs#L122)メソッドを追加・実装する
 ```rust
 // modules/command/interface-adaptor-impl/src/graphql/resolvers.rs
 #[Object]
@@ -275,9 +275,9 @@ impl MutationRoot {
 // snip
 }
 ```
-- [x] RMU:[GroupChatReadModelUpdateDao#update_message](https://github.com/j5ik2o/cqrs-es-example-rs/blob/main/modules/command/interface-adaptor-if/src/lib.rs#L66)を追加する
-- [x] RMU:[GroupChatReadModelUpdateDaoImpl#update_message](https://github.com/j5ik2o/cqrs-es-example-rs/blob/main/modules/command/interface-adaptor-impl/src/gateways/group_chat_read_model_dao_impl.rs#L189)を実装する
-- [x] RMU:[update_read_model関数](https://github.com/j5ik2o/cqrs-es-example-rs/blob/main/modules/rmu/src/lib.rs#L26)を修正する
+- [x] RMU:[GroupChatReadModelUpdateDao#update_message](https://github.com/j5ik2o/cqrs-es-example-rs/blob/sandbox/modules/command/interface-adaptor-if/src/lib.rs#L66)を追加する
+- [x] RMU:[GroupChatReadModelUpdateDaoImpl#update_message](https://github.com/j5ik2o/cqrs-es-example-rs/blob/sandbox/modules/command/interface-adaptor-impl/src/gateways/group_chat_read_model_dao_impl.rs#L189)を実装する
+- [x] RMU:[update_read_model関数](https://github.com/j5ik2o/cqrs-es-example-rs/blob/sandbox/modules/rmu/src/lib.rs#L26)を修正する
 
 ### 課題2: GroupChat集約の最適化
 
