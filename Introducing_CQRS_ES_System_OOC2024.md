@@ -214,6 +214,7 @@ $ git switch sandbox
 
 #### Goの場合
 
+- [ ] `make test`を実行して全てのテストがパスすることを確認する
 - [x] インターフェイスアダプタ層:コマンド用SDLを編集する  
 gqlgenはSDL駆動なのでまずSDLを編集します。[コマンド側のSDLファイル](https://github.com/j5ik2o/cqrs-es-example-go/blob/sandbox/pkg/command/interfaceAdaptor/graphql/schema.graphqls)に、`EditMessageInput`と`editMessage`メソッドを追加する。
 ```graphql
