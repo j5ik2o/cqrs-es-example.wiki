@@ -248,6 +248,11 @@ func (r *mutationRootResolver) EditMessage(ctx context.Context, input commandgra
 - [x] RMU:[GroupChatDao#UpdateMessage](https://github.com/j5ik2o/cqrs-es-example-go/blob/sandbox/pkg/rmu/group_chat_dao.go#L17)を追加する
 - [x] RMU:[GroupChatDaoImpl#UpdatgeMessage](https://github.com/j5ik2o/cqrs-es-example-go/blob/sandbox/pkg/rmu/group_chat_dao_impl.go#L132)を実装する
 - [x] RMU:[ReadModelUpdater#UpdateReadModel](https://github.com/j5ik2o/cqrs-es-example-go/blob/sandbox/pkg/rmu/update_read_model.go#L81-L86)を実装する
+- [ ] 各テストのt.Skip("...")を削除し`make test`でテストがパスすることを確認する
+    - [command/domain/group_chat_test.go](https://github.com/j5ik2o/cqrs-es-example-go/blob/sandbox/pkg/command/domain/group_chat_test.go#L111)
+    - [command/processor/group_chat_command_processor_test.go](https://github.com/j5ik2o/cqrs-es-example-go/blob/sandbox/pkg/command/processor/group_chat_command_processor_test.go#L148)
+    - [command/interfaceAdaptor/graphql/schema.resolvers_test.go](https://github.com/j5ik2o/cqrs-es-example-go/blob/sandbox/pkg/command/interfaceAdaptor/graphql/schema.resolvers_test.go#L232)
+
 
 #### Rustの場合
 
