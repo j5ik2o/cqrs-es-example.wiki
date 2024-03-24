@@ -255,6 +255,8 @@ func (r *mutationRootResolver) EditMessage(ctx context.Context, input commandgra
     - [command/interfaceAdaptor/graphql/schema.resolvers_test.go](https://github.com/j5ik2o/cqrs-es-example-go/blob/sandbox/pkg/command/interfaceAdaptor/graphql/schema.resolvers_test.go#L232)
 - [ ] (tools/e2e-test/verify-group-chat.sh)[https://github.com/j5ik2o/cqrs-es-example-go/blob/sandbox/tools/e2e-test/verify-group-chat.sh#L230-L247]のメッセージ更新のコメントを外し、動作確認する
 
+答えはこちら → https://github.com/j5ik2o/cqrs-es-example-go/pull/121
+
 #### Rustの場合
 
 - [ ] `cargo test`ですべてのテストがパスすることを確認する
@@ -292,6 +294,7 @@ impl MutationRoot {
     - [ ] (command/interface-adaptor-impl/tests/command_processor.rs)[https://github.com/j5ik2o/cqrs-es-example-rs/blob/sandbox/modules/command/interface-adaptor-impl/tests/command_processor.rs#L170]
 - [ ] [tools/e2e-test/verify-group-chat.sh](https://github.com/j5ik2o/cqrs-es-example-rs/blob/sandbox/tools/e2e-test/verify-group-chat.sh#L230-L247)のメッセージ更新のコメントを外し、動作確認する
 
+答えはこちら → https://github.com/j5ik2o/cqrs-es-example-rs/pull/355
 
 ### 課題2: GroupChat集約の最適化
 
